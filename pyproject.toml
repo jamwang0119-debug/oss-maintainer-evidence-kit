@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oss-maintainer-evidence-kit"
+version = "0.1.0"
+description = "Generate evidence packs for open source maintainer support applications."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OSS Maintainer Evidence Kit contributors" }
+]
+keywords = ["open-source", "github", "maintainer", "evidence", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Version Control :: Git",
+  "Topic :: Utilities"
+]
+dependencies = [
+  "certifi>=2024.7.4"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0"
+]
+
+[project.scripts]
+oss-evidence-kit = "oss_evidence_kit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oss_evidence_kit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
