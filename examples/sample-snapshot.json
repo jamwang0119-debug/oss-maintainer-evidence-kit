@@ -1,0 +1,37 @@
+{
+  "ref": {
+    "owner": "example",
+    "name": "reconcile-cli"
+  },
+  "description": "Command line checks for reconciliation evidence packs.",
+  "stars": 86,
+  "forks": 14,
+  "watchers": 7,
+  "open_issues": 6,
+  "default_branch": "main",
+  "primary_language": "Python",
+  "license_name": "MIT",
+  "topics": [
+    "finance",
+    "reconciliation",
+    "audit"
+  ],
+  "archived": false,
+  "disabled": false,
+  "private": false,
+  "created_at": "2025-10-01T00:00:00Z",
+  "updated_at": "2026-05-30T00:00:00Z",
+  "pushed_at": "2026-05-30T00:00:00Z",
+  "homepage": "https://example.org/reconcile-cli",
+  "contributors": 4,
+  "recent_commits": 37,
+  "recent_releases": 3,
+  "sampled_open_prs": 2,
+  "sampled_closed_prs": 18,
+  "sampled_open_issues": 6,
+  "sampled_closed_issues": 21,
+  "warnings": [],
+  "raw_urls": {
+    "repository": "https://github.com/example/reconcile-cli"
+  }
+}
