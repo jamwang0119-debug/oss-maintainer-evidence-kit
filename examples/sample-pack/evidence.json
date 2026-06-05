@@ -1,0 +1,88 @@
+{
+  "snapshot": {
+    "ref": {
+      "owner": "example",
+      "name": "reconcile-cli"
+    },
+    "description": "Command line checks for reconciliation evidence packs.",
+    "stars": 86,
+    "forks": 14,
+    "watchers": 7,
+    "open_issues": 6,
+    "default_branch": "main",
+    "primary_language": "Python",
+    "license_name": "MIT",
+    "topics": [
+      "finance",
+      "reconciliation",
+      "audit"
+    ],
+    "archived": false,
+    "disabled": false,
+    "private": false,
+    "created_at": "2025-10-01T00:00:00Z",
+    "updated_at": "2026-05-30T00:00:00Z",
+    "pushed_at": "2026-05-30T00:00:00Z",
+    "homepage": "https://example.org/reconcile-cli",
+    "contributors": 4,
+    "recent_commits": 37,
+    "recent_releases": 3,
+    "sampled_open_prs": 2,
+    "sampled_closed_prs": 18,
+    "sampled_open_issues": 6,
+    "sampled_closed_issues": 21,
+    "fetched_at": "2026-06-04T23:42:11.713106+00:00",
+    "warnings": [],
+    "raw_urls": {
+      "repository": "https://github.com/example/reconcile-cli"
+    }
+  },
+  "score": 83,
+  "rating": "strong",
+  "score_items": [
+    {
+      "name": "Public availability",
+      "points": 20,
+      "max_points": 20,
+      "evidence": "public repository, repository is active, description is present"
+    },
+    {
+      "name": "Maintenance activity",
+      "points": 30,
+      "max_points": 30,
+      "evidence": "pushed within 30 days, 20+ sampled commits, 10+ closed sampled pull requests, closed sampled issues"
+    },
+    {
+      "name": "Usage and ecosystem signal",
+      "points": 15,
+      "max_points": 30,
+      "evidence": "10+ stars, 10+ forks, some watchers, topics present"
+    },
+    {
+      "name": "Governance and project shape",
+      "points": 18,
+      "max_points": 20,
+      "evidence": "license: MIT, release history, multiple contributors, default branch: main, language: Python, homepage present"
+    }
+  ],
+  "strengths": [
+    "Recent commits suggest the project is actively maintained.",
+    "86 stars provide an early public usage signal.",
+    "14 forks suggest downstream interest or reuse.",
+    "Closed pull requests show review or integration activity.",
+    "Closed issues show triage or support activity.",
+    "The repository declares a license (MIT).",
+    "4 sampled contributors indicate collaboration beyond one account."
+  ],
+  "gaps": [],
+  "suggested_application_points": [
+    "Repository: example/reconcile-cli (https://github.com/example/reconcile-cli).",
+    "Readiness rating: strong; score has substantial public evidence.",
+    "Maintainer role: describe your exact responsibilities, such as release ownership, PR review, issue triage, roadmap, documentation, security response, or community support.",
+    "Project description: Command line checks for reconciliation evidence packs.",
+    "Primary language: Python.",
+    "Best public evidence: Recent commits suggest the project is actively maintained. 86 stars provide an early public usage signal. 14 forks suggest downstream interest or reuse.",
+    "Credit usage plan: list concrete maintenance tasks such as test generation, issue reproduction, documentation improvements, security review, migration work, or release automation."
+  ],
+  "generated_at": "2026-06-04T23:42:11.713814+00:00"
+}
