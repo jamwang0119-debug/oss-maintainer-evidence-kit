@@ -25,11 +25,19 @@ python -m pip install -e .
 oss-evidence-kit https://github.com/owner/repo --out evidence-pack
 ```
 
-You can also run it without installation:
+### Try the included sample offline
+
+From the repository root, with Python 3.10+ and `certifi` already installed,
+you can generate a sample pack without installing this project or using a GitHub
+token. On macOS/Linux, run:
 
 ```bash
-python -m oss_evidence_kit https://github.com/owner/repo --out evidence-pack
+PYTHONPATH=src python -m oss_evidence_kit.cli example/reconcile-cli --from-json examples/sample-snapshot.json --out demo-evidence
 ```
+
+Look for `repo-health.md`, `application-brief.md`, and `evidence.json` in
+`demo-evidence/`. The snapshot contains synthetic data for demonstration only.
+Do not use these reports as evidence about a real project.
 
 ## Examples
 
