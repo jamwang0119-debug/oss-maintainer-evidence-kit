@@ -61,11 +61,11 @@ class GitHubClient:
 
     def snapshot(self, ref: RepoRef) -> RepoSnapshot:
         repo = self._get(f"/repos/{ref.slug}")
-        contributors = self._safe_get_list(f"/repos/{ref.slug}/contributors?per_page=100")
-        commits = self._safe_get_list(f"/repos/{ref.slug}/commits?per_page=100")
-        releases = self._safe_get_list(f"/repos/{ref.slug}/releases?per_page=20")
-        pulls = self._safe_get_list(f"/repos/{ref.slug}/pulls?state=all&per_page=100")
-        issues = self._safe_get_list(f"/repos/{ref.slug}/issues?state=all&per_page=100")
+        contributors = self._get_evidence_list(f"/repos/{ref.slug}/contributors?per_page=100")
+        commits = self._get_evidence_list(f"/repos/{ref.slug}/commits?per_page=100")
+        releases = self._get_evidence_list(f"/repos/{ref.slug}/releases?per_page=20")
+        pulls = self._get_evidence_list(f"/repos/{ref.slug}/pulls?state=all&per_page=100")
+        issues = self._get_evidence_list(f"/repos/{ref.slug}/issues?state=all&per_page=100")
 
         license_info = repo.get("license") or {}
         issue_items = [item for item in issues if "pull_request" not in item]
@@ -113,12 +113,20 @@ class GitHubClient:
             snapshot.warnings.append("Issue count is capped at the first 100 API results.")
         return snapshot
 
-    def _safe_get_list(self, path: str) -> list[dict[str, Any]]:
+    def _get_evidence_list(self, path: str) -> list[dict[str, Any]]:
+        source = path.split("?", 1)[0].rsplit("/", 1)[-1]
         try:
             data = self._get(path)
         except GitHubError:
-            return []
-        return data if isinstance(data, list) else []
+            raise GitHubError(
+                f"Cannot verify {source}; no evidence pack was generated. "
+                "Check GitHub availability and rate limits, then retry."
+            ) from None
+        if not isinstance(data, list) or any(not isinstance(item, dict) for item in data):
+            raise GitHubError(
+                f"Unexpected GitHub response for {source}; no evidence pack was generated."
+            )
+        return data
 
     def _get(self, path: str) -> Any:
         url = path if path.startswith("http") else f"{GITHUB_API}{path}"
